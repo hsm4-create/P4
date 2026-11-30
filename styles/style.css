@@ -1,12 +1,37 @@
 /* DEVELOPER: Harshdeepsingh Majethiya, IS117-003, Fall 2026 */
 
-/* ----- Fonts and page background ----- */
+/* ===== Fonts, colors, page background ===== */
+:root {
+  --accent-1: #6366f1;   /* indigo */
+  --accent-2: #0ea5e9;   /* sky blue */
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.14);
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: 1.1rem;
+  color: #e2e8f0;
   padding-bottom: 70px;
-  background: linear-gradient(135deg, #dbe4ff 0%, #f1f5f9 45%, #d6ecff 100%) fixed;
-  color: #1e293b;
+  background:
+    radial-gradient(900px 520px at 85% -5%, rgba(99, 102, 241, 0.40), transparent 60%),
+    radial-gradient(800px 520px at 8% 35%, rgba(14, 165, 233, 0.28), transparent 60%),
+    radial-gradient(700px 500px at 92% 92%, rgba(236, 72, 153, 0.20), transparent 60%),
+    #0b1020;
+  background-attachment: fixed;
+}
+
+/* faint tech grid over the background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 h1, h2, h3, h4, h5, h6,
@@ -14,19 +39,53 @@ h1, h2, h3, h4, h5, h6,
   font-family: 'Poppins', 'Inter', system-ui, sans-serif;
 }
 
-h2 {
-  font-weight: 600;
+h2 { font-weight: 600; }
+
+.gradient-text {
+  background: linear-gradient(90deg, #a5b4fc, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* ----- Navigation (glass look) ----- */
+/* ===== Buttons ===== */
+.btn-primary {
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-active-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-border-color: transparent;
+  background-image: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #7dd3fc;
+  --bs-btn-border-color: #38bdf8;
+  --bs-btn-hover-bg: #0ea5e9;
+  --bs-btn-hover-border-color: #0ea5e9;
+  --bs-btn-hover-color: white;
+}
+
+/* ===== Navigation (frosted glass) ===== */
 .sidebar {
   position: sticky;
   top: 0;
   z-index: 1020;
-  background-color: rgba(15, 23, 42, 0.82) !important;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.25);
+  background-color: rgba(15, 23, 42, 0.72) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 40px rgba(99, 102, 241, 0.15);
 }
 
 .sidebar .navbar-brand {
@@ -34,123 +93,184 @@ h2 {
   color: white;
 }
 
-.sidebar .nav-link {
-  border-radius: 8px;
-  transition: background-color 0.2s;
+.sidebar .navbar-brand i {
+  color: #38bdf8;
+  margin-right: 6px;
 }
 
-.sidebar .nav-link:hover,
+.sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.sidebar .nav-link i {
+  color: #7dd3fc;
+  margin-right: 14px;
+  font-size: 1.15em;
+}
+
+.sidebar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+  color: white;
+  transform: translateX(4px);
+}
+
 .sidebar .nav-link.active {
-  background-color: #0d6efd;
+  background-image: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: white;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.40);
+}
+
+.sidebar .nav-link.active i {
+  color: white;
+}
+
+.sidebar .dropdown-toggle::after {
+  margin-left: auto;
 }
 
 .sidebar .dropdown-menu {
   position: static !important;
   background: transparent;
   border: 0;
+  padding: 4px 0 4px 18px;
 }
 
 .sidebar .dropdown-item {
-  color: #cccccc;
-  border-radius: 8px;
+  color: #cbd5e1;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-size: 1.05rem;
 }
 
 .sidebar .dropdown-item:hover {
-  background-color: #0d6efd;
+  background-color: rgba(255, 255, 255, 0.12);
   color: white;
 }
 
-/* ----- Search bar ----- */
+/* ----- Search bar (sits under the page links) ----- */
 .site-search {
   width: 100%;
-  margin: 10px 0 14px;
+  margin: 16px 0 6px;
 }
 
 .site-search .form-control {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.10);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 20px;
+  border-radius: 24px;
   color: white;
-  font-size: 1rem;
-  padding: 8px 16px;
+  font-size: 1.05rem;
+  padding: 11px 20px;
 }
 
-.site-search .form-control::placeholder {
-  color: #cbd5e1;
-}
+.site-search .form-control::placeholder { color: #cbd5e1; }
 
 .site-search .form-control:focus {
-  background-color: rgba(255, 255, 255, 0.2);
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.3);
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 0.2rem rgba(14, 165, 233, 0.30);
   color: white;
 }
 
-.site-search .list-group {
-  margin-top: 6px;
-}
+.site-search .list-group { margin-top: 8px; }
 
 .site-search .list-group-item {
-  background-color: rgba(255, 255, 255, 0.9);
-  font-size: 1rem;
-  padding: 8px 14px;
+  background-color: rgba(30, 41, 59, 0.95);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: white;
+  font-size: 1.05rem;
+  padding: 10px 16px;
 }
 
-/* On big screens the nav is a floating panel on the left */
+.site-search .list-group-item-action:hover {
+  background-color: #0ea5e9;
+  color: white;
+}
+
+/* ----- Little help card at the bottom of the nav ----- */
+.nav-promo {
+  margin-top: auto;
+  padding: 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(14, 165, 233, 0.30));
+  border: 1px solid var(--glass-border);
+  text-align: center;
+}
+
+.nav-promo p {
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  margin-bottom: 12px;
+}
+
+/* ----- Desktop: floating panel on the left, fills the screen height ----- */
 @media (min-width: 992px) {
   .sidebar {
     position: fixed;
     top: 16px;
     left: 16px;
-    bottom: auto;           /* panel is only as tall as its content */
-    width: 280px;
-    max-height: calc(100vh - 100px);
-    display: block;
+    bottom: 72px;
+    width: 290px;
+    display: flex;
+    flex-direction: column;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 20px 12px;
-    border-radius: 18px;
+    padding: 24px 14px 18px;
+    border-radius: 22px;
   }
 
   .sidebar > .container-fluid {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    flex: 1;
     padding: 0;
   }
 
   .sidebar .navbar-brand {
     display: block;
-    font-size: 1.4rem;
-    margin: 0 0 6px 8px;
+    font-size: 1.45rem;
+    margin: 0 0 18px 10px;
   }
 
-  .sidebar .navbar-collapse,
-  .sidebar .navbar-nav {
+  .sidebar .navbar-collapse {
+    flex: 1;
+    flex-direction: column;
     width: 100%;
   }
 
   .sidebar .navbar-nav {
     flex-direction: column;
+    width: 100%;
+    gap: clamp(4px, 1vh, 12px);
   }
 
+  /* text and spacing grow with the screen height so the panel fills up */
   .sidebar .nav-link {
     white-space: normal;
-    padding: 10px 12px;
+    font-size: clamp(1.15rem, 2.3vh, 1.5rem);
+    padding: clamp(11px, 2vh, 20px) 16px;
   }
 
   .main-content {
-    margin-left: 312px;
+    margin-left: 322px;
   }
 }
 
-/* ----- Home page only ----- */
+/* ===== Home page ===== */
 .hero {
   background-color: #0f172a;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+  background-image: linear-gradient(rgba(11, 16, 32, 0.55), rgba(11, 16, 32, 0.92)),
                     url("../images/hero.jpg");
   background-size: cover;
   background-position: center;
   color: white;
-  padding: 100px 20px;
+  padding: 110px 20px;
   text-align: center;
 }
 
@@ -159,20 +279,29 @@ h2 {
   font-weight: 700;
 }
 
+.hero .lead {
+  color: #cbd5e1;
+}
+
 .cta {
-  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
   color: white;
-  padding: 50px 20px;
+  padding: 56px 20px;
   text-align: center;
 }
 
-/* ----- Other pages only ----- */
+.cta .btn-light {
+  font-weight: 600;
+}
+
+/* ===== Other pages ===== */
 .page-header {
-  background-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.04);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  border-bottom: 4px solid #0d6efd;
-  padding: 30px 0;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--accent-1), var(--accent-2)) 1;
+  padding: 34px 0;
   margin-bottom: 30px;
 }
 
@@ -181,34 +310,70 @@ h2 {
   margin: 0;
 }
 
-/* ----- Cards ----- */
+/* ===== Cards ===== */
 .card {
-  border: 0;
-  border-radius: 14px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
-  transition: transform 0.2s, box-shadow 0.2s;
+  --bs-card-bg: var(--glass);
+  --bs-card-color: #e2e8f0;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4), 0 0 28px rgba(14, 165, 233, 0.25);
 }
 
 .card-img-top {
   width: 100%;
   height: 200px;
   object-fit: cover;
-  border-radius: 14px 14px 0 0;
+  border-radius: 15px 15px 0 0;
 }
 
-/* ----- Sticky footer ----- */
+/* ===== Lists and forms ===== */
+.list-group-item {
+  background: var(--glass);
+  border-color: var(--glass-border);
+  color: #e2e8f0;
+}
+
+.list-group-item-action:hover {
+  background: rgba(14, 165, 233, 0.18);
+  color: white;
+}
+
+.form-control,
+.form-select {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #38bdf8;
+  color: white;
+  box-shadow: 0 0 0 0.2rem rgba(14, 165, 233, 0.25);
+}
+
+/* ===== Sticky footer ===== */
 .footer {
   position: fixed;
   left: 0;
   bottom: 0;
   width: 100%;
   height: 56px;
-  background-color: #212529;
+  background-color: rgba(11, 16, 32, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--glass-border);
   color: white;
   text-align: center;
   padding: 15px;
