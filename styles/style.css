@@ -21,7 +21,7 @@ body {
   background-attachment: fixed;
 }
 
-/* faint tech grid over the background */
+
 body::before {
   content: "";
   position: fixed;
@@ -76,7 +76,7 @@ h2 { font-weight: 600; }
   --bs-btn-hover-color: white;
 }
 
-/* ===== Navigation (frosted glass) ===== */
+/* Navigation */
 .sidebar {
   position: sticky;
   top: 0;
@@ -192,7 +192,6 @@ h2 { font-weight: 600; }
   color: white;
 }
 
-/* ----- Little help card at the bottom of the nav ----- */
 .nav-promo {
   margin-top: auto;
   padding: 18px;
@@ -208,7 +207,7 @@ h2 { font-weight: 600; }
   margin-bottom: 12px;
 }
 
-/* ----- Desktop: floating panel on the left, fills the screen height ----- */
+
 @media (min-width: 992px) {
   .sidebar {
     position: fixed;
@@ -336,7 +335,7 @@ h2 { font-weight: 600; }
   border-radius: 15px 15px 0 0;
 }
 
-/* ===== Lists and forms ===== */
+/* Lists and forms */
 .list-group-item {
   background: var(--glass);
   border-color: var(--glass-border);
@@ -363,7 +362,7 @@ h2 { font-weight: 600; }
   box-shadow: 0 0 0 0.2rem rgba(14, 165, 233, 0.25);
 }
 
-/* ===== Sticky footer ===== */
+
 .footer {
   position: fixed;
   left: 0;
