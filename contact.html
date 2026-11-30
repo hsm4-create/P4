@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- DEVELOPER: Harshdeepsingh Majethiya, IS117-003, Fall 2026 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Tech Buying Guide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles/style.css" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sidebar">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">Tech Buying Guide</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html"><img src="images/favicon.svg" alt="Home" width="28" height="28"></a></li>
+          <li class="nav-item"><a class="nav-link" href="specs.html">Computer Specs</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Device Recommendations</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="recommendations.html">Overview</a></li>
+              <li><a class="dropdown-item" href="school.html">School</a></li>
+              <li><a class="dropdown-item" href="gaming.html">Gaming</a></li>
+              <li><a class="dropdown-item" href="programming.html">Programming</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="budget.html">Budget Guides</a></li>
+          <li class="nav-item"><a class="nav-link" href="tips.html">Buying Tips</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-content">
+
+    <div class="page-header">
+      <div class="container">
+        <h1>Contact Us</h1>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row g-4">
+
+        <section class="col-xl-8">
+          <h2>Send Us a Message</h2>
+          <!-- Form based on the instructor's starter contact page -->
+          <form action="" onsubmit="alert('Thanks! Your message was sent.'); return false;">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="firstname" class="form-label">First Name</label>
+                <input type="text" class="form-control" id="firstname" placeholder="First name" name="firstname" required>
+              </div>
+              <div class="col-md-6">
+                <label for="lastname" class="form-label">Last Name</label>
+                <input type="text" class="form-control" id="lastname" placeholder="Last name" name="lastname" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" placeholder="Enter email" name="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="topic" class="form-label">I need help with</label>
+              <select class="form-select" id="topic" name="topic">
+                <option>School laptop</option>
+                <option>Gaming computer</option>
+                <option>Programming machine</option>
+                <option>Budget advice</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="subscribe" name="subscribe">
+              <label class="form-check-label" for="subscribe">Subscribe to buying tips</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </form>
+        </section>
+
+        <aside class="col-xl-4">
+          <div class="card">
+            <div class="card-body">
+              <h3 class="h5">Quick Tip</h3>
+              <p>Tell us your budget and what you will use the computer for. It helps us give better advice.</p>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer page-footer">
+    &copy; 2026 Tech Buying Guide |
+    <a href="terms.html">Terms of Use</a> |
+    <a href="contact.html">Contact</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
